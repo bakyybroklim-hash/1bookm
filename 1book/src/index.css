@@ -1,0 +1,151 @@
+:root {
+  --bg:#0b0f1a;
+  --card:rgba(255,255,255,0.05);
+  --text:#e6f7ff;
+  --accent:#00c6ff;
+}
+
+body{
+  margin:0;
+  font-family:sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* фон */
+.bg{
+  position:fixed;
+  inset:0;
+  height:120%;
+  background:center/cover no-repeat;
+  z-index:-3;
+  opacity:.95;
+  transition:.2s;
+}
+
+/* затемнение */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.3);
+  z-index:-2;
+}
+
+/* планеты */
+.planet{
+  position:fixed;
+  border-radius:50%;
+  z-index:0;
+  transition:.2s;
+  box-shadow:0 0 20px #00c6ff,0 0 40px #00c6ff55;
+}
+.p1{width:80px;height:80px;top:20%;left:10%;background:radial-gradient(#00c6ff,#03f);}
+.p2{width:120px;height:120px;top:60%;left:70%;background:radial-gradient(#ff7a00,#f00);}
+.p3{width:60px;height:60px;top:40%;left:40%;background:radial-gradient(#0fc,#0ff);}
+
+/* звезды фон */
+.particles{
+  position:fixed;
+  inset:0;
+  background:url("https://www.transparenttextures.com/patterns/stardust.png");
+  animation:stars 60s linear infinite;
+  z-index:-1;
+  opacity:.3;
+}
+@keyframes stars{
+  to{transform:translateY(-1000px)}
+}
+
+/* падающие звезды */
+.star{
+  position:fixed;
+  top:-10px;
+  width:2px;
+  height:80px;
+  background:linear-gradient(#f2f2f0,transparent);
+  transform:rotate(160deg);
+  animation:fall linear forwards;
+  z-index:1;
+}
+@keyframes fall{
+  to{
+    transform:translateY(100vh) translateX(200px) rotate(160deg);
+    opacity:0;
+  }
+}
+
+/* NAV */
+.nav{
+  display:flex;
+  justify-content:space-between;
+  padding:20px;
+}
+
+/* КОНТЕНТ */
+.container{
+  padding:30px;
+  z-index:2;
+  position:relative;
+  animation:fade .8s;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:20px;
+}
+
+/* 📚 CARD */
+.card{
+  width:140px; /* 🔥 FIX */
+  margin:0 auto;
+  background:var(--card);
+  border-radius:15px;
+  padding:10px;
+  backdrop-filter:blur(6px);
+  transition:.3s;
+  box-shadow:0 0 15px #00c6ff33;
+  border:2px solid bisque;
+}
+
+/* IMAGE */
+.card img{
+  width:100%;
+  height:180px; /* 🔥 FIX */
+  object-fit:cover;
+  border-radius:10px;
+}
+
+/* HOVER */
+.card:hover{
+  transform:scale(1.05) translateY(-10px);
+  box-shadow:0 0 30px #00c6ff;
+}
+
+/* BUTTON */
+.button{
+  background:linear-gradient(135deg,#00c6ff,#0072ff);
+  border:none;
+  padding:10px;
+  width:100%;
+  color:#fff;
+  box-shadow:0 0 10px #00c6ff;
+  cursor:pointer;
+}
+
+/* TEXT */
+h2,h3{
+  text-shadow:0 0 10px #fff8;
+}
+
+/* АНИМАЦИЯ */
+@keyframes fade{
+  from{
+    opacity:0;
+    transform:translateY(40px)
+  }
+  to{
+    opacity:1
+  }
+}

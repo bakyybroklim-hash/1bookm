@@ -1,0 +1,121 @@
+:root {
+  --bg:#0b0f1a;
+  --card:rgba(255,255,255,0.05);
+  --text:#e6f7ff;
+  --accent:#00c6ff;
+}
+
+body{
+  margin:0;
+  font-family:sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* фон */
+.bg{
+  position:fixed;
+  inset:0;
+  height:120%;
+  background:center/cover no-repeat;
+  z-index:-3;
+  opacity:.95;
+}
+
+/* затемнение */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.4);
+  z-index:-2;
+}
+
+/* падающие звезды */
+.star{
+  position:fixed;
+  top:-10px;
+  width:2px;
+  height:80px;
+  background:linear-gradient(#fff,transparent);
+  transform:rotate(160deg);
+  animation:fall linear forwards;
+  z-index:1;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(100vh) translateX(200px) rotate(160deg);
+    opacity:0;
+  }
+}
+
+/* layout */
+.nav{
+  display:flex;
+  justify-content:space-between;
+  padding:20px;
+}
+
+.container{
+  padding:50px;
+  position:relative;
+  z-index:2;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:25px;
+}
+
+/* карточки */
+.card{
+  background:var(--card);
+  border-radius:15px;
+  padding:10px;
+  backdrop-filter:blur(6px);
+  transition:.3s;
+  box-shadow:0 0 15px #00c6ff33;
+}
+
+.card:hover{
+  transform:scale(1.05) translateY(-10px);
+  box-shadow:0 0 25px #00c6ff;
+}
+
+/* кнопки */
+.button{
+  background:linear-gradient(135deg,#00c6ff,#0072ff);
+  border:none;
+  padding:10px;
+  width:100%;
+  color:#fff;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 15px #00c6ff;
+}
+
+/* корзина кнопка */
+.butt1{
+  padding:10px 15px;
+  background:#00c6ff;
+  border-radius:10px;
+}
+
+.butt1:hover{
+  transform:scale(1.1);
+  background:#ff7a00;
+}
+
+/* поиск */
+.search{
+  width:100%;
+  padding:10px;
+  margin-bottom:20px;
+  border-radius:10px;
+  border:none;
+}
